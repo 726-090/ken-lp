@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ken | Japanese Dating Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfaf7;--ink:#1a1816;--soft:#6e6a64;--line:#e7e3dc;--card:#ffffff;--red:#c8161d}
+:root,:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fbfaf7}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:540px;margin:0 auto;padding:0 24px}
+header{display:flex;gap:12px;align-items:center;padding:22px 0;font-size:13px;color:var(--soft)}
+header b{color:var(--ink);font-weight:600;font-size:15px;display:block;line-height:1.2}
+.hanko{width:38px;height:38px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font:italic 22px/1 "Instrument Serif",serif;transform:rotate(-8deg);flex:none}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,9vw,40px);margin:28px 0 30px}
+h1 .l{display:inline-block}h1{word-break:keep-all}h1 em,h2 em{font-style:italic;color:var(--red)}
+h2{font-size:clamp(30px,8.5vw,38px);margin-bottom:22px}
+p{margin:0 0 18px}
+.lead{font-size:19px}
+.two{list-style:none;margin:30px 0 32px;padding:0;counter-reset:n}
+.two li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;padding:20px 0;border-top:1px solid var(--line)}
+.two li:last-child{border-bottom:1px solid var(--line)}
+.two li::before{content:counter(n);font:italic 30px/1 "Instrument Serif",serif;color:var(--red)}
+.two b{display:block;font-weight:600;margin-bottom:2px}
+.two span{color:var(--soft)}
+.turn{font:400 30px/1.15 "Instrument Serif",serif;margin:30px 0 22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:16px 26px;border-radius:999px;background:var(--red);color:#fff;font:600 17px Inter,sans-serif;text-decoration:none;transition:transform .15s}
+.btn::after{content:"→"}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.btn.quiet{display:inline-flex;background:transparent;color:var(--ink);border:1px solid var(--ink);min-height:50px;font-size:15px;padding:12px 22px}
+.hero{padding-bottom:8px}.hero .frame{margin:4px -8px 22px}.copy{padding:48px 0 0}.book{padding:0 0 28px}.pair .l,.copy .l,.book .l{display:inline-block}.about{border:1.5px solid var(--red);border-radius:16px;padding:18px 18px 4px;margin:0 0 26px;background:#c8161d08}.about h3{margin:0 0 8px;font:700 13px Inter,"Noto Sans JP",sans-serif;color:var(--red)}.about p{font-size:16px;margin-bottom:12px}.r{font-style:normal;color:var(--red);font-weight:600}
+.film{padding:8px 0 8px;border-top:1px solid var(--line)}
+.film .wrap{padding-top:56px}
+.film .sub{color:var(--soft);font-size:15px;margin:-10px 0 24px}
+.frame{aspect-ratio:16/9;margin:0 -8px;border-radius:14px;background:linear-gradient(135deg,#2b2724,#171513);box-shadow:0 18px 40px -18px #0006;position:relative;display:grid;place-items:center;overflow:hidden;color:#f1eee9}
+.play{width:62px;height:62px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.cap{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;font:500 13px/1.35 Inter,sans-serif}
+.soon{position:absolute;top:10px;left:12px;font-size:12px;color:#a29d96}
+
+.get{margin:0 0 30px;padding:0;list-style:none}
+.get li{padding:18px 0;border-top:1px solid var(--line)}
+.get li:last-child{border-bottom:1px solid var(--line)}
+.get b{display:block;font:400 26px/1.15 "Instrument Serif",serif;margin-bottom:4px}
+.get span{color:var(--soft)}
+.honest{color:var(--soft);font-size:16px;margin-bottom:28px}
+.note{text-align:center;color:var(--soft);font-size:14px;margin:14px 0 0}
+footer{padding:8px 0 28px;font-size:12px;color:var(--soft);display:flex;gap:18px;justify-content:center}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.btn,.bar{transition:none}}
+.phone{background:var(--bg);position:relative}
+.bar{position:sticky;bottom:0;z-index:5;height:0;transition:opacity .25s,transform .25s}
+.bar .btn{position:absolute;left:18px;right:18px;bottom:calc(14px + env(safe-area-inset-bottom))}
+.bar.hide{opacity:0;transform:translateY(90px);pointer-events:none}
+.bar .btn{min-height:54px;box-shadow:0 10px 24px -10px #c8161d99}.bar:not(.hide) .btn{animation:pop .6s ease-out .1s}@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}70%{transform:scale(.98)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.bar:not(.hide) .btn{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chips span{font-size:13px;padding:6px 12px;border-radius:999px;background:#f3efe8;color:var(--ink)}
+.hero-tag{display:inline-block;font-size:12px;font-weight:600;color:var(--red);background:#c8161d12;padding:5px 11px;border-radius:999px;margin-top:6px}
+@media(min-width:640px){html,body{height:100%}html{background:#e9e4dc}body{background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden}.phone{width:375px;height:812px;flex:none;transform-origin:center;overflow-y:auto;overscroll-behavior:contain;border-radius:44px;box-shadow:0 0 0 10px #1a1816,0 30px 70px -25px #0007;scrollbar-width:none}.phone::-webkit-scrollbar{display:none}.wrap{padding:0 22px}h1{font-size:34px!important}}
+
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="wrap">
+<header><span class="hanko">K</span><div><b>Ken</b>Japanese dating coach</div></header>
+<section class="hero">
+<span class="hero-tag">For guys living in Japan</span>
+<h1><span class="l">You want to get to know</span> <span class="l">Japanese women.</span><br><span class="l">You just don't know</span> <span class="l">how to <em>close the distance.</em></span></h1>
+<div class="frame" role="img" aria-label="Intro video placeholder">
+<span class="play"></span>
+<span class="cap">You want to get to know Japanese women.</span>
+</div>
+<a class="btn" id="top" href="https://cal.com/shinjapan/free-call">Book a free consultation</a>
+</section>
+<section class="copy">
+<p class="lead"><span class="l">You live in Japan,</span><br><span class="l">but you barely get the chance</span><br><span class="l">to meet a Japanese woman,</span><br><span class="l">let alone talk to one.</span></p>
+<p><span class="l">You'd love to change that.</span><br><span class="l">Talk to one. Maybe even ask her out.</span></p>
+<p>But two things keep getting in the way.</p>
+<ol class="two">
+<li><div><b>Your Japanese isn't there yet.</b><span><span class="l">You can handle a little small talk.</span><br><span class="l">Not enough to make her laugh.</span></span></div></li>
+<li><div><b>You don't know where to start.</b><span><span class="l">Apps, or walking up to her?</span><br><span class="l">There's so much advice out there,</span><br><span class="l">and you can't tell</span><br><span class="l">what actually works.</span></span></div></li>
+</ol>
+<p class="pair"><span class="l">Nothing happens,</span><br><span class="l">and another month slips by.</span></p>
+<p class="pair"><span class="l">But it's not your fault.</span><br><span class="l">Nobody teaches this stuff.</span></p>
+<p class="turn">That's exactly what we do.</p>
+</section>
+<section class="book">
+<p class="lead"><span class="l">Start with a free consultation.</span><br><span class="l">By the end of it,</span><br><span class="l">you'll know your <em class="r">next move</em>:</span></p>
+<ul class="get">
+<li><b>A clear plan</b><span><span class="l">What to do next, and in what order.</span><br><span class="l">No more guessing.</span></span></li>
+<li><b>Your style</b><span><span class="l">Apps, approaching in person, or both.</span><br><span class="l">Whatever actually suits you.</span></span></li>
+</ul>
+<div class="about"><h3>About our coaching</h3><p><b>Our coaching is a paid program.</b></p><p>Before we suggest anything, we want to understand where you are right now. That's what the free consultation is for.</p><p>You get your plan and your style. If coaching looks like a good fit, we'll introduce it on the call.</p><p>We believe it's worth every yen. If you're serious about getting closer to Japanese women, book your free consultation below.</p></div>
+<div class="chips"><span>Free</span><span>60 min</span><span>Zoom</span></div>
+<a class="btn" id="main" href="https://cal.com/shinjapan/free-call">Book your free consultation</a>
+<p class="note">60 minutes on Zoom. We'll look at where you are and what we can do together.</p>
+</section>
+<footer><a href="legal.html">Legal notice</a><a href="privacy.html">Privacy policy</a></footer>
+</div>
+<div class="bar hide" id="bar"><a class="btn" href="https://cal.com/shinjapan/free-call">Book your free consultation</a></div>
+</div>
+<script>{const bar=document.getElementById("bar"),ph=document.querySelector(".phone");let t;const seen=new Set();const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?seen.add(e.target):seen.delete(e.target)}if(seen.size)bar.classList.add("hide")},{root:innerWidth>=640?ph:null,rootMargin:"-33.3% 0px 0px 0px"});io.observe(document.getElementById("top"));io.observe(document.getElementById("main"));const on=()=>{bar.classList.add("hide");clearTimeout(t);t=setTimeout(()=>{if(!seen.size)bar.classList.remove("hide")},250)};addEventListener("scroll",on,{passive:true});ph.addEventListener("scroll",on,{passive:true})}</script>
+<script>{const ph=document.querySelector(".phone");const fit=()=>{if(innerWidth<640){ph.style.transform="";return}const k=Math.min(1,(innerHeight-40)/832,(innerWidth-40)/395);ph.style.transform="scale("+k+")"};fit();addEventListener("resize",fit)}</script>
+</body>
+</html>
