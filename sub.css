@@ -1,0 +1,13 @@
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#6f6f6f;--line:#e8e8e6}
+:root,:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Inter,system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 22px 56px}
+a{color:inherit}
+h1{font:400 34px/1.1 "Instrument Serif",Georgia,serif;margin:22px 0 6px}
+h2{font-size:16px;margin:26px 0 6px}
+.en{color:var(--soft);font-size:14px}
+dl{margin:20px 0 0;border-top:1px solid var(--line)}
+dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+dd{margin:2px 0 0}
