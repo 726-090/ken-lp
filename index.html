@@ -42,6 +42,7 @@ p{margin:0 0 18px}
 .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .cap{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;font:500 13px/1.35 Inter,sans-serif}
 .end{position:absolute;inset:0;z-index:2;background:#000000b3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 20px}.end[hidden]{display:none}.end .btn{width:100%;max-width:320px;min-height:50px;font-size:16px;padding:12px 20px}.again{background:none;border:0;color:#fff;font:500 14px Inter,sans-serif;opacity:.85;padding:6px 10px;cursor:pointer}
+.vplay .play{background:#ffffff38;border:1.5px solid #ffffffcc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 12px #0003}.vplay.pz .play::after{border:0;width:18px;height:22px;margin:0;border-left:6px solid #fff;border-right:6px solid #fff;box-sizing:border-box}.vplay{transition:opacity .2s}.vspin{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;z-index:1;pointer-events:none}.vspin[hidden]{display:none}@keyframes sp{to{transform:rotate(360deg)}}
 .vplay{position:absolute;inset:0;z-index:1;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}.vplay[hidden]{display:none}.vbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff33;z-index:1;pointer-events:none}.vbar i{display:block;height:100%;width:0;background:var(--red)}
 .frame video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .soon{position:absolute;top:10px;left:12px;font-size:12px;color:#a29d96}
@@ -77,7 +78,7 @@ footer a:hover{text-decoration:underline}
 <section class="hero">
 <span class="hero-tag">For guys living in Japan</span>
 <h1><span class="l">You want to get to know</span> <span class="l">Japanese women.</span><br><span class="l">You just don't know</span> <span class="l">how to <em>close the distance.</em></span></h1>
-<div class="frame"><div class="end" id="end" hidden><a class="btn" data-goatcounter-click="book-video-end" data-goatcounter-title="Book button: video end screen" href="https://cal.com/shinjapan/free-call">Book a free consultation</a><button type="button" class="again" id="again">&#8635; Watch again</button></div><button type="button" class="vplay" id="vplay" aria-label="Play video"><span class="play"></span></button><div class="vbar"><i id="vprog"></i></div><video id="intro" src="intro.mp4" poster="intro-poster.jpg" playsinline preload="metadata"></video></div>
+<div class="frame"><div class="end" id="end" hidden><a class="btn" data-goatcounter-click="book-video-end" data-goatcounter-title="Book button: video end screen" href="https://cal.com/shinjapan/free-call">Book a free consultation</a><button type="button" class="again" id="again">&#8635; Watch again</button></div><button type="button" class="vplay" id="vplay" aria-label="Play video"><span class="play"></span></button><span class="vspin" id="vspin" hidden></span><div class="vbar"><i id="vprog"></i></div><video id="intro" src="intro.mp4" poster="intro-poster.jpg" playsinline preload="auto"></video></div>
 <a class="btn" id="top" data-goatcounter-click="book-top" data-goatcounter-title="Book button: under video" href="https://cal.com/shinjapan/free-call">Book a free consultation</a>
 </section>
 <section class="copy">
@@ -114,9 +115,13 @@ footer a:hover{text-decoration:underline}
 var lv='none';function up(x){var o=['none','started','25','50','75','100'];if(o.indexOf(x)>o.indexOf(lv))lv=x;}
 var en=document.getElementById('end');v.addEventListener('ended',function(){try{if(document.fullscreenElement)document.exitFullscreen();if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();}catch(e){}en.hidden=false;bp.hidden=true;});
 document.getElementById('again').addEventListener('click',function(){en.hidden=true;v.currentTime=0;v.play();});
-var bp=document.getElementById('vplay'),pr=document.getElementById('vprog');bp.addEventListener('click',function(){v.play();});v.addEventListener('click',function(){v.pause();});
-v.addEventListener('pause',function(){if(!v.ended)bp.hidden=false;});v.addEventListener('timeupdate',function(){if(v.duration)pr.style.width=(v.currentTime/v.duration*100)+'%';});
-v.addEventListener('play',function(){en.hidden=true;bp.hidden=true;up('started');c('video-play','Intro video: started');});
+var bp=document.getElementById('vplay'),pr=document.getElementById('vprog'),sp=document.getElementById('vspin'),ht;
+function showPause(){bp.classList.add('pz');bp.setAttribute('aria-label','Pause video');bp.hidden=false;clearTimeout(ht);ht=setTimeout(function(){if(!v.paused)bp.hidden=true;},2500);}
+bp.addEventListener('click',function(){if(v.paused||v.ended){v.play();}else{v.pause();}});
+v.addEventListener('click',function(){if(!v.paused)showPause();});
+v.addEventListener('pause',function(){clearTimeout(ht);bp.classList.remove('pz');bp.setAttribute('aria-label','Play video');sp.hidden=true;if(!v.ended)bp.hidden=false;});
+v.addEventListener('waiting',function(){if(!v.paused)sp.hidden=false;});v.addEventListener('playing',function(){sp.hidden=true;});v.addEventListener('timeupdate',function(){if(v.duration)pr.style.width=(v.currentTime/v.duration*100)+'%';});
+v.addEventListener('play',function(){en.hidden=true;bp.hidden=true;if(v.readyState<3)sp.hidden=false;up('started');c('video-play','Intro video: started');});
 v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=v.currentTime/v.duration;[[0.25,'25'],[0.5,'50'],[0.75,'75'],[0.95,'100']].forEach(function(m){if(p>=m[0]){up(m[1]);c('video-'+m[1],'Intro video: watched '+m[1]+'%');}});});
 document.querySelectorAll('a[data-goatcounter-click^="book"]').forEach(function(a){a.addEventListener('click',function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'book-after-video-'+lv,title:'Booked after video: '+lv,event:true});});});})();</script>
 </body>
