@@ -41,6 +41,7 @@ p{margin:0 0 18px}
 .play{width:62px;height:62px;border-radius:50%;background:var(--red);display:grid;place-items:center}
 .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .cap{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;font:500 13px/1.35 Inter,sans-serif}
+.end{position:absolute;inset:0;z-index:2;background:#000000b3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 20px}.end[hidden]{display:none}.end .btn{width:100%;max-width:320px;min-height:50px;font-size:16px;padding:12px 20px}.again{background:none;border:0;color:#fff;font:500 14px Inter,sans-serif;opacity:.85;padding:6px 10px;cursor:pointer}
 .frame video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .soon{position:absolute;top:10px;left:12px;font-size:12px;color:#a29d96}
 
@@ -75,7 +76,7 @@ footer a:hover{text-decoration:underline}
 <section class="hero">
 <span class="hero-tag">For guys living in Japan</span>
 <h1><span class="l">You want to get to know</span> <span class="l">Japanese women.</span><br><span class="l">You just don't know</span> <span class="l">how to <em>close the distance.</em></span></h1>
-<div class="frame"><video id="intro" src="intro.mp4" poster="intro-poster.jpg" controls playsinline preload="metadata"></video></div>
+<div class="frame"><div class="end" id="end" hidden><a class="btn" data-goatcounter-click="book-video-end" data-goatcounter-title="Book button: video end screen" href="https://cal.com/shinjapan/free-call">Book a free consultation</a><button type="button" class="again" id="again">&#8635; Watch again</button></div><video id="intro" src="intro.mp4" poster="intro-poster.jpg" controls playsinline preload="metadata"></video></div>
 <a class="btn" id="top" data-goatcounter-click="book-top" data-goatcounter-title="Book button: under video" href="https://cal.com/shinjapan/free-call">Book a free consultation</a>
 </section>
 <section class="copy">
@@ -110,7 +111,9 @@ footer a:hover{text-decoration:underline}
 <script data-goatcounter="https://kenlp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){var v=document.getElementById('intro');if(!v)return;var sent={};function c(k,t){if(sent[k])return;sent[k]=1;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:k,title:t,event:true});}
 var lv='none';function up(x){var o=['none','started','25','50','75','100'];if(o.indexOf(x)>o.indexOf(lv))lv=x;}
-v.addEventListener('play',function(){up('started');c('video-play','Intro video: started');});
+var en=document.getElementById('end');v.addEventListener('ended',function(){try{if(document.fullscreenElement)document.exitFullscreen();if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();}catch(e){}en.hidden=false;v.controls=false;});
+document.getElementById('again').addEventListener('click',function(){en.hidden=true;v.controls=true;v.currentTime=0;v.play();});
+v.addEventListener('play',function(){en.hidden=true;v.controls=true;up('started');c('video-play','Intro video: started');});
 v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=v.currentTime/v.duration;[[0.25,'25'],[0.5,'50'],[0.75,'75'],[0.95,'100']].forEach(function(m){if(p>=m[0]){up(m[1]);c('video-'+m[1],'Intro video: watched '+m[1]+'%');}});});
 document.querySelectorAll('a[data-goatcounter-click^="book"]').forEach(function(a){a.addEventListener('click',function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'book-after-video-'+lv,title:'Booked after video: '+lv,event:true});});});})();</script>
 </body>
