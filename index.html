@@ -42,8 +42,21 @@ p{margin:0 0 18px}
 .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .cap{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;font:500 13px/1.35 Inter,sans-serif}
 .end{position:absolute;inset:0;z-index:2;background:#000000b3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 20px}.end[hidden]{display:none}.end .btn{width:100%;max-width:320px;min-height:50px;font-size:16px;padding:12px 20px}.again{background:none;border:0;color:#fff;font:500 14px Inter,sans-serif;opacity:.85;padding:6px 10px;cursor:pointer}
-.vplay .play{background:#00000059;border:2px solid #fff;box-shadow:none}.vplay.pz .play::after{border:0;width:18px;height:22px;margin:0;border-left:6px solid #fff;border-right:6px solid #fff;box-sizing:border-box}.vplay{transition:opacity .2s}.vspin{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;z-index:1;pointer-events:none}.vspin[hidden]{display:none}@keyframes sp{to{transform:rotate(360deg)}}
-.vplay{position:absolute;inset:0;z-index:1;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}.vplay[hidden]{display:none}.vbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff33;z-index:1;pointer-events:none}.vbar i{display:block;height:100%;width:0;background:var(--red)}
+.yp{display:block;background:#000;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.yp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.yp button{border:0;background:none;padding:0;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.yp svg{fill:#fff;display:block}.yp svg text{font:700 6.5px Inter,sans-serif;fill:#fff}
+.ybig{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%!important;background:#000000b3!important;display:grid;place-items:center;z-index:3}.ybig svg{width:34px;height:34px;margin-left:3px}.ybig[hidden]{display:none}
+.yc{position:absolute;inset:0;z-index:2;background:#00000066;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.yp.show .yc{opacity:1;visibility:visible}
+.ymid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:44px}
+.ymid button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.ymid button svg{width:34px;height:34px}
+.ymid .ypp{width:60px;height:60px;background:#00000080!important}.ymid .ypp svg{width:40px;height:40px}.ypp svg+svg{display:none}.yp.paused .ypp svg{display:none}.yp.paused .ypp svg+svg{display:block}
+.ybot{position:absolute;left:12px;right:6px;bottom:14px;display:flex;justify-content:space-between;align-items:center;font:500 12px Inter,sans-serif;color:#fff}.ybot button{width:36px;height:36px;display:grid;place-items:center}.ybot svg{width:22px;height:22px}
+.yseek{position:absolute;left:0;right:0;bottom:-8px;height:24px;touch-action:none;cursor:pointer}
+.ytrack{position:absolute;left:0;right:0;top:10px;height:3px;background:#ffffff4d}.ytrack i{position:absolute;left:0;top:0;bottom:0;width:0}.ybuf{background:#ffffff80}.yfill{background:#f00}
+.ydot{position:absolute;top:5.5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#f00;left:0}
+.ymini{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:1;pointer-events:none;background:#ffffff33}.ymini i{display:block;height:100%;width:0;background:#f00}.yp.show .ymini,.yp.fresh .ymini{display:none}
+.yp .end{z-index:4}
 .frame video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .soon{position:absolute;top:10px;left:12px;font-size:12px;color:#a29d96}
 
@@ -78,7 +91,7 @@ footer a:hover{text-decoration:underline}
 <section class="hero">
 <span class="hero-tag">For guys living in Japan</span>
 <h1><span class="l">You want to get to know</span> <span class="l">Japanese women.</span><br><span class="l">You just don't know</span> <span class="l">how to <em>close the distance.</em></span></h1>
-<div class="frame"><div class="end" id="end" hidden><a class="btn" data-goatcounter-click="book-video-end" data-goatcounter-title="Book button: video end screen" href="https://cal.com/shinjapan/free-call">Book a free consultation</a><button type="button" class="again" id="again">&#8635; Watch again</button></div><button type="button" class="vplay" id="vplay" aria-label="Play video"><span class="play"></span></button><span class="vspin" id="vspin" hidden></span><div class="vbar"><i id="vprog"></i></div><video id="intro" src="intro.mp4" poster="intro-poster.jpg" playsinline preload="auto"></video></div>
+<div class="frame yp" id="yp"><video id="intro" src="intro.mp4" poster="intro-poster.jpg" playsinline preload="auto"></video><button type="button" class="ybig" id="ybig" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><span class="vspin" id="vspin" hidden></span><div class="yc" id="yc"><div class="ymid"><button type="button" id="yrw" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.2" text-anchor="middle">10</text></svg></button><button type="button" id="ypp" class="ypp" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button type="button" id="yfw" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16.2" text-anchor="middle">10</text></svg></button></div><div class="ybot"><span class="yt" id="yt">0:00 / 0:00</span><button type="button" id="yfs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zM14 5h5v5h-2V7h-3zM17 14h2v5h-5v-2h3zM5 14h2v3h3v2H5z"/></svg></button></div><div class="yseek" id="yseek"><div class="ytrack"><i class="ybuf" id="ybuf"></i><i class="yfill" id="yfill"></i></div><span class="ydot" id="ydot"></span></div></div><div class="ymini"><i id="ymini"></i></div><div class="end" id="end" hidden><a class="btn" data-goatcounter-click="book-video-end" data-goatcounter-title="Book button: video end screen" href="https://cal.com/shinjapan/free-call">Book a free consultation</a><button type="button" class="again" id="again">&#8635; Watch again</button></div></div>
 <a class="btn" id="top" data-goatcounter-click="book-top" data-goatcounter-title="Book button: under video" href="https://cal.com/shinjapan/free-call">Book a free consultation</a>
 </section>
 <section class="copy">
@@ -111,18 +124,37 @@ footer a:hover{text-decoration:underline}
 <script>{const bar=document.getElementById("bar"),ph=document.querySelector(".phone");let t;const seen=new Set();const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?seen.add(e.target):seen.delete(e.target)}if(seen.size)bar.classList.add("hide")},{root:innerWidth>=640?ph:null,rootMargin:"-33.3% 0px 0px 0px"});io.observe(document.getElementById("top"));io.observe(document.getElementById("main"));const on=()=>{bar.classList.add("hide");clearTimeout(t);t=setTimeout(()=>{if(!seen.size)bar.classList.remove("hide")},250)};addEventListener("scroll",on,{passive:true});ph.addEventListener("scroll",on,{passive:true})}</script>
 <script>{const ph=document.querySelector(".phone");const fit=()=>{if(innerWidth<640){ph.style.transform="";return}const k=Math.min(1,(innerHeight-40)/832,(innerWidth-40)/395);ph.style.transform="scale("+k+")"};fit();addEventListener("resize",fit)}</script>
 <script data-goatcounter="https://kenlp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>(function(){var v=document.getElementById('intro');if(!v)return;var sent={};function c(k,t){if(sent[k])return;sent[k]=1;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:k,title:t,event:true});}
+<script>(function(){var v=document.getElementById('intro');if(!v)return;var $=function(id){return document.getElementById(id)};
+var yp=$('yp'),big=$('ybig'),en=$('end'),sp=$('vspin'),seek=$('yseek'),fill=$('yfill'),buf=$('ybuf'),dot=$('ydot'),mini=$('ymini'),tt=$('yt'),ht,drag=false;
+var sent={};function c(k,t){if(sent[k])return;sent[k]=1;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:k,title:t,event:true});}
 var lv='none';function up(x){var o=['none','started','25','50','75','100'];if(o.indexOf(x)>o.indexOf(lv))lv=x;}
-var en=document.getElementById('end');v.addEventListener('ended',function(){try{if(document.fullscreenElement)document.exitFullscreen();if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();}catch(e){}en.hidden=false;bp.hidden=true;});
-document.getElementById('again').addEventListener('click',function(){en.hidden=true;v.currentTime=0;v.play();});
-var bp=document.getElementById('vplay'),pr=document.getElementById('vprog'),sp=document.getElementById('vspin'),ht;
-function showPause(){bp.classList.add('pz');bp.setAttribute('aria-label','Pause video');bp.hidden=false;clearTimeout(ht);ht=setTimeout(function(){if(!v.paused)bp.hidden=true;},2500);}
-bp.addEventListener('click',function(){if(v.paused||v.ended){v.play();}else{v.pause();}});
-v.addEventListener('click',function(){if(!v.paused)showPause();});
-v.addEventListener('pause',function(){clearTimeout(ht);bp.classList.remove('pz');bp.setAttribute('aria-label','Play video');sp.hidden=true;if(!v.ended)bp.hidden=false;});
-v.addEventListener('waiting',function(){if(!v.paused)sp.hidden=false;});v.addEventListener('playing',function(){sp.hidden=true;});v.addEventListener('timeupdate',function(){if(v.duration)pr.style.width=(v.currentTime/v.duration*100)+'%';});
-v.addEventListener('play',function(){en.hidden=true;bp.hidden=true;if(v.readyState<3)sp.hidden=false;up('started');c('video-play','Intro video: started');});
-v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=v.currentTime/v.duration;[[0.25,'25'],[0.5,'50'],[0.75,'75'],[0.95,'100']].forEach(function(m){if(p>=m[0]){up(m[1]);c('video-'+m[1],'Intro video: watched '+m[1]+'%');}});});
-document.querySelectorAll('a[data-goatcounter-click^="book"]').forEach(function(a){a.addEventListener('click',function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'book-after-video-'+lv,title:'Booked after video: '+lv,event:true});});});})();</script>
+function f(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+function draw(t){var d=v.duration||0,p=d?Math.min(1,t/d):0;fill.style.width=dot.style.left=mini.style.width=(p*100)+'%';tt.textContent=f(t)+' / '+f(d);}
+function hideSoon(){clearTimeout(ht);if(!v.paused&&!drag)ht=setTimeout(function(){yp.classList.remove('show')},3000);}
+function show(){yp.classList.add('show');hideSoon();}
+yp.classList.add('fresh');
+big.addEventListener('click',function(e){e.stopPropagation();v.play();});
+yp.addEventListener('click',function(e){if(yp.classList.contains('fresh')){v.play();return;}if(!en.hidden)return;if(e.target.closest('button,.yseek'))return;if(yp.classList.contains('show')&&!v.paused){yp.classList.remove('show');clearTimeout(ht);}else show();});
+var lt=0,lx=0;yp.addEventListener('touchend',function(e){if(yp.classList.contains('fresh')||!en.hidden||e.target.closest('button,.yseek'))return;var now=Date.now(),x=e.changedTouches[0].clientX,r=yp.getBoundingClientRect();if(now-lt<300){e.preventDefault();var right=(x-r.left)>r.width/2;v.currentTime=Math.max(0,Math.min(v.duration||0,v.currentTime+(right?10:-10)));show();lt=0;return;}lt=now;lx=x;},{passive:false});
+$('ypp').addEventListener('click',function(){if(v.paused)v.play();else v.pause();show();});
+$('yrw').addEventListener('click',function(){v.currentTime=Math.max(0,v.currentTime-10);show();});
+$('yfw').addEventListener('click',function(){v.currentTime=Math.min(v.duration||0,v.currentTime+10);show();});
+$('yfs').addEventListener('click',function(){if(v.webkitEnterFullscreen&&!yp.requestFullscreen){v.webkitEnterFullscreen();}else if(document.fullscreenElement){document.exitFullscreen();}else if(yp.requestFullscreen){yp.requestFullscreen();}else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}});
+function pos(e){var r=seek.getBoundingClientRect();var x=(e.touches?e.touches[0]:e).clientX;return Math.max(0,Math.min(1,(x-r.left)/r.width))*(v.duration||0);}
+function sd(e){drag=true;clearTimeout(ht);yp.classList.add('show');draw(pos(e));e.preventDefault();}
+function sm(e){if(!drag)return;draw(pos(e));e.preventDefault();}
+function se(e){if(!drag)return;drag=false;var r=seek.getBoundingClientRect();var t=parseFloat(fill.style.width)/100*(v.duration||0);v.currentTime=t;hideSoon();}
+seek.addEventListener('touchstart',sd,{passive:false});seek.addEventListener('touchmove',sm,{passive:false});seek.addEventListener('touchend',se);
+seek.addEventListener('mousedown',sd);addEventListener('mousemove',sm);addEventListener('mouseup',se);
+v.addEventListener('timeupdate',function(){if(!drag)draw(v.currentTime);if(!v.duration)return;var p=v.currentTime/v.duration;[[0.25,'25'],[0.5,'50'],[0.75,'75'],[0.95,'100']].forEach(function(m){if(p>=m[0]){up(m[1]);c('video-'+m[1],'Intro video: watched '+m[1]+'%');}});});
+v.addEventListener('loadedmetadata',function(){draw(v.currentTime)});
+v.addEventListener('progress',function(){try{if(v.duration&&v.buffered.length)buf.style.width=(v.buffered.end(v.buffered.length-1)/v.duration*100)+'%';}catch(e){}});
+v.addEventListener('play',function(){yp.classList.remove('fresh','paused');big.hidden=true;en.hidden=true;if(v.readyState<3)sp.hidden=false;hideSoon();up('started');c('video-play','Intro video: started');});
+v.addEventListener('pause',function(){yp.classList.add('paused');sp.hidden=true;if(!v.ended){yp.classList.add('show');clearTimeout(ht);}});
+v.addEventListener('waiting',function(){if(!v.paused)sp.hidden=false;});v.addEventListener('playing',function(){sp.hidden=true;});
+v.addEventListener('ended',function(){try{if(document.fullscreenElement)document.exitFullscreen();if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();}catch(e){}yp.classList.remove('show');en.hidden=false;});
+$('again').addEventListener('click',function(e){e.stopPropagation();en.hidden=true;v.currentTime=0;v.play();});
+document.querySelectorAll('a[data-goatcounter-click^="book"]').forEach(function(a){a.addEventListener('click',function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'book-after-video-'+lv,title:'Booked after video: '+lv,event:true});});});
+})();</script>
 </body>
 </html>
