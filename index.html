@@ -109,7 +109,9 @@ footer a:hover{text-decoration:underline}
 <script>{const ph=document.querySelector(".phone");const fit=()=>{if(innerWidth<640){ph.style.transform="";return}const k=Math.min(1,(innerHeight-40)/832,(innerWidth-40)/395);ph.style.transform="scale("+k+")"};fit();addEventListener("resize",fit)}</script>
 <script data-goatcounter="https://kenlp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){var v=document.getElementById('intro');if(!v)return;var sent={};function c(k,t){if(sent[k])return;sent[k]=1;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:k,title:t,event:true});}
-v.addEventListener('play',function(){c('video-play','Intro video: started');});
-v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=v.currentTime/v.duration;[[0.25,'25'],[0.5,'50'],[0.75,'75'],[0.95,'100']].forEach(function(m){if(p>=m[0])c('video-'+m[1],'Intro video: watched '+m[1]+'%');});});})();</script>
+var lv='none';function up(x){var o=['none','started','25','50','75','100'];if(o.indexOf(x)>o.indexOf(lv))lv=x;}
+v.addEventListener('play',function(){up('started');c('video-play','Intro video: started');});
+v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=v.currentTime/v.duration;[[0.25,'25'],[0.5,'50'],[0.75,'75'],[0.95,'100']].forEach(function(m){if(p>=m[0]){up(m[1]);c('video-'+m[1],'Intro video: watched '+m[1]+'%');}});});
+document.querySelectorAll('a[data-goatcounter-click^="book"]').forEach(function(a){a.addEventListener('click',function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'book-after-video-'+lv,title:'Booked after video: '+lv,event:true});});});})();</script>
 </body>
 </html>
