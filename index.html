@@ -108,6 +108,8 @@ footer a:hover{text-decoration:underline}
 <script>{const bar=document.getElementById("bar"),ph=document.querySelector(".phone");let t;const seen=new Set();const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?seen.add(e.target):seen.delete(e.target)}if(seen.size)bar.classList.add("hide")},{root:innerWidth>=640?ph:null,rootMargin:"-33.3% 0px 0px 0px"});io.observe(document.getElementById("top"));io.observe(document.getElementById("main"));const on=()=>{bar.classList.add("hide");clearTimeout(t);t=setTimeout(()=>{if(!seen.size)bar.classList.remove("hide")},250)};addEventListener("scroll",on,{passive:true});ph.addEventListener("scroll",on,{passive:true})}</script>
 <script>{const ph=document.querySelector(".phone");const fit=()=>{if(innerWidth<640){ph.style.transform="";return}const k=Math.min(1,(innerHeight-40)/832,(innerWidth-40)/395);ph.style.transform="scale("+k+")"};fit();addEventListener("resize",fit)}</script>
 <script data-goatcounter="https://kenlp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>(function(){var v=document.getElementById('intro'),d=0;if(!v)return;v.addEventListener('play',function(){if(d)return;d=1;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'video-play',title:'Intro video played',event:true});});})();</script>
+<script>(function(){var v=document.getElementById('intro');if(!v)return;var sent={};function c(k,t){if(sent[k])return;sent[k]=1;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:k,title:t,event:true});}
+v.addEventListener('play',function(){c('video-play','Intro video: started');});
+v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=v.currentTime/v.duration;[[0.25,'25'],[0.5,'50'],[0.75,'75'],[0.95,'100']].forEach(function(m){if(p>=m[0])c('video-'+m[1],'Intro video: watched '+m[1]+'%');});});})();</script>
 </body>
 </html>
